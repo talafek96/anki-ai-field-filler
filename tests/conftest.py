@@ -157,5 +157,5 @@ def filler():
 def mock_mw():
     """Patch ``mw`` inside the media_handler module."""
     with patch("ai_field_filler.core.media_handler.mw") as m:
-        m.col.media.write_data = MagicMock()
+        m.col.media.write_data = MagicMock(side_effect=lambda filename, _data: filename)
         yield m

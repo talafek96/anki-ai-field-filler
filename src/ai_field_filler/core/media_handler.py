@@ -57,7 +57,7 @@ class MediaHandler:
         """
         audio_bytes, ext = MediaHandler.audio_bytes_and_ext(audio_bytes)
         filename = MediaHandler._generate_filename(field_name, ext)
-        mw.col.media.write_data(filename, audio_bytes)
+        filename = mw.col.media.write_data(filename, audio_bytes)
         return f"[sound:{filename}]"
 
     @staticmethod
@@ -73,7 +73,7 @@ class MediaHandler:
         """
         ext = MediaHandler._sniff_image_ext(image_bytes)
         filename = MediaHandler._generate_filename(field_name, ext)
-        mw.col.media.write_data(filename, image_bytes)
+        filename = mw.col.media.write_data(filename, image_bytes)
         return f'<img src="{filename}">'
 
     @staticmethod
