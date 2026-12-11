@@ -195,3 +195,11 @@ requires `<3.15`, while this addon targets 3.9+.
   - Moving rows between `QFormLayout`s: `takeRow()` detaches without deleting
     widgets; `removeRow()` deletes them.
 
+### Anki may normalize media filenames when writing
+
+- **Symptom:** audio files were saved as lowercase names, but generated
+  `[sound:...]` tags preserved mixed-case field names and could not play.
+- **Cause:** `MediaHandler` ignored the filename returned by
+  `mw.col.media.write_data()` and built tags from the requested filename.
+- **Fix:** use Anki's returned filename for audio and image references.
+

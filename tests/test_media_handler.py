@@ -15,6 +15,13 @@ class TestMediaHandler:
         assert "ai_filler_TestField_" in result
         mock_mw.col.media.write_data.assert_called_once()
 
+    def test_save_audio_uses_filename_returned_by_anki(self, mock_mw) -> None:
+        mock_mw.col.media.write_data.side_effect = None
+        mock_mw.col.media.write_data.return_value = "ai_filler_sentence_audio_1fd1cbca.wav"
+        result = MediaHandler.save_audio(b"RIFF" + b"\x00" * 100, "Sentence_Audio")
+
+        assert result == "[sound:ai_filler_sentence_audio_1fd1cbca.wav]"
+
     def test_save_audio_wav(self, mock_mw) -> None:
         wav_bytes = b"RIFF" + b"\x00" * 100
         result = MediaHandler.save_audio(wav_bytes, "VoiceField")
@@ -48,6 +55,13 @@ class TestMediaHandler:
         assert "ai_filler_ImageField_" in result
         assert result.endswith('.png">')
         mock_mw.col.media.write_data.assert_called_once()
+
+    def test_save_image_uses_filename_returned_by_anki(self, mock_mw) -> None:
+        mock_mw.col.media.write_data.side_effect = None
+        mock_mw.col.media.write_data.return_value = "ai_filler_image_field_1fd1cbca.png"
+        result = MediaHandler.save_image(b"\x89PNG" + b"\x00" * 100, "ImageField")
+
+        assert result == '<img src="ai_filler_image_field_1fd1cbca.png">'
 
     def test_filename_sanitizes_special_chars(self) -> None:
         filename = MediaHandler._generate_filename("Field With Spaces!", "mp3")
